@@ -1256,4 +1256,48 @@
     });
   </script>
 
-  <script> (function sinkronModeOnline() { ... })(); </script>
+ <script>
+(function paksaTampilOnline() {
+  // 1. Pastikan hanya jalan di GitHub Pages / Online
+  if (location.hostname.includes('localhost') || location.hostname.includes('127.0.0.1')) return;
+
+  // 2. Matikan error WMS lokal dengan mengganti ikon legenda pakai warna kotak/garis tajam
+  setTimeout(() => {
+    const legenda = document.querySelectorAll('.legend img, [class*="legend"] img');
+    const warnaLegenda = [
+      { bg: 'transparent', border: '2px solid #ff0000' }, // Bangunan (Merah)
+      { bg: 'transparent', border: '2px solid #0000ff' }, // Jalan (Biru)
+      { bg: '#9ca3af', border: '2px solid #374151' }      // Perairan (Abu-abu)
+    ];
+    legenda.forEach((img, i) => {
+      const box = document.createElement('span');
+      const w = warnaLegenda[i] || { bg: '#ccc', border: '1px solid #666' };
+      box.style.cssText = `display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:middle;background:${w.bg};border:${w.border};`;
+      img.replaceWith(box);
+    });
+  }, 500);
+
+  // 3. Paksa muat & gambar ulang 3 file JSON langsung ke peta Leaflet
+  const layers = [
+    { file: 'data_perairan.json', style: { color: '#374151', weight: 2, fillColor: '#9ca3af', fillOpacity: 0.7 } },
+    { file: 'data_jalan.json',    style: { color: '#0000ff', weight: 2.5, opacity: 0.9 } },
+    { file: 'data_bangunan.json', style: { color: '#ff0000', weight: 1.5, fillColor: '#ff0000', fillOpacity: 0.15 } }
+  ];
+
+  // Cari objek peta Leaflet secara otomatis
+  const peta = window.map;
+  if (!peta) {
+    console.error('Variabel map tidak ditemukan di window.');
+    return;
+  }
+
+  layers.forEach(item => {
+    fetch(item.file)
+      .then(res => res.json())
+      .then(geojson => {
+        L.geoJSON(geojson, { style: item.style }).addTo(peta);
+      })
+      .catch(err => console.error('Gagal memuat ' + item.file, err));
+  });
+})();
+</script>
