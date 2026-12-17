@@ -775,7 +775,7 @@
     const garisUkur = L.polyline([], { color: '#eab308', weight: 4, dashArray: '6, 6' }).addTo(map);
     const markerUkur = L.layerGroup().addTo(map);
 
-   const extraTools = L.control({ position: 'topleft' });
+  const extraTools = L.control({ position: 'topleft' });
     extraTools.onAdd = function() {
       const box = L.DomUtil.create('div', 'leaflet-bar leaflet-control');
       box.innerHTML = `
@@ -797,7 +797,6 @@
       const c = map.getCenter();
       window.open(`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${c.lat},${c.lng}`, '_blank');
     };
-
     const btnMeasure = document.getElementById('btn-measure');
     btnMeasure.onclick = () => {
       modeUkur = !modeUkur;
