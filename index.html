@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal WebGIS IDS — Kampus ITERA</title>
 
-  <!-- Font Modern Plus Jakarta Sans -->
+  <!-- Font Modern -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,25 +15,23 @@
 
   <style>
     :root {
-      --navy-950: #091322;
-      --navy-900: #0f1f38;
-      --navy-800: #172e52;
+      --toska-700: #35847f;
+      --toska-600: #45a09a;
+      --toska-50: #eef7f6;
       --gold-500: #eab308;
-      --gold-400: #facc15;
-      --blue-600: #2563eb;
+      --gold-400: #f0c44d;
       --slate-900: #0f172a;
       --slate-700: #334155;
       --slate-500: #64748b;
       --slate-200: #e2e8f0;
       --slate-100: #f1f5f9;
-      --glass-bg: rgba(255, 255, 255, 0.88);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
     body {
@@ -48,14 +46,15 @@
     /* ================= HEADER / NAVBAR ================= */
     .topbar {
       height: 58px;
-      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
-      border-bottom: 2.5px solid var(--gold-500);
+      background: var(--toska-600);
+      border-bottom: 2px solid var(--toska-700);
       padding: 0 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 4px 20px rgba(9, 19, 34, 0.35);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
       z-index: 1000;
+      color: #ffffff;
     }
 
     .brand {
@@ -65,14 +64,13 @@
     }
 
     .ogc-pill {
-      background: linear-gradient(135deg, var(--gold-500), #d97706);
-      color: var(--navy-950);
+      background: var(--gold-400);
+      color: #1f2937;
       font-weight: 800;
       font-size: 11px;
       letter-spacing: 0.6px;
       padding: 5px 10px;
       border-radius: 7px;
-      box-shadow: 0 2px 8px rgba(234, 179, 8, 0.35);
     }
 
     .brand-title {
@@ -83,7 +81,7 @@
     }
 
     .brand-sub {
-      color: #94a3b8;
+      color: #e6fffa;
       font-size: 11.5px;
       font-weight: 500;
     }
@@ -92,11 +90,11 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       padding: 6px 13px;
       border-radius: 999px;
-      color: #e2e8f0;
+      color: #ffffff;
       font-size: 12px;
       font-weight: 600;
     }
@@ -120,14 +118,14 @@
     /* ================= SIDEBAR ================= */
     #sidebar {
       width: 345px;
-      background: #f8fafc;
-      border-right: 1px solid #cbd5e1;
+      background: #f4f6f8;
+      border-right: 1px solid #d9dee4;
       padding: 14px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      box-shadow: 4px 0 24px rgba(15, 23, 42, 0.07);
+      box-shadow: 4px 0 24px rgba(15, 23, 42, 0.05);
       z-index: 900;
     }
 
@@ -136,22 +134,19 @@
 
     .card {
       background: #ffffff;
-      border: 1px solid var(--slate-200);
-      border-radius: 14px;
+      border: 1px solid #e2e6ec;
+      border-radius: 8px;
       padding: 13px 14px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
 
     .card-title {
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      color: var(--slate-500);
+      color: #374151;
       margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
     }
 
     /* Statistik Grid */
@@ -162,7 +157,7 @@
     }
 
     .stat-box {
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 8px 6px;
       text-align: center;
       border: 1px solid transparent;
@@ -176,26 +171,23 @@
     .stat-lbl { font-size: 10.5px; font-weight: 600; opacity: 0.85; margin-top: 2px; }
 
     /* Pencarian Gedung */
-    .search-wrap {
-      position: relative;
-    }
+    .search-wrap { position: relative; }
 
     .search-input {
       width: 100%;
       padding: 9px 12px 9px 34px;
       border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
+      border-radius: 8px;
       font-size: 12.5px;
       color: var(--slate-900);
       background: #f8fafc;
-      transition: all 0.2s;
       outline: none;
     }
 
     .search-input:focus {
       background: #ffffff;
-      border-color: var(--blue-600);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+      border-color: var(--toska-600);
+      box-shadow: 0 0 0 3px rgba(69, 160, 154, 0.16);
     }
 
     .search-icon {
@@ -213,7 +205,7 @@
       overflow-y: auto;
       display: none;
       border: 1px solid var(--slate-200);
-      border-radius: 9px;
+      border-radius: 8px;
       background: #ffffff;
     }
 
@@ -228,8 +220,8 @@
     }
 
     .search-item:hover {
-      background: #eff6ff;
-      color: var(--blue-600);
+      background: var(--toska-50);
+      color: var(--toska-700);
       font-weight: 600;
     }
 
@@ -237,14 +229,12 @@
     .layer-item {
       background: #f8fafc;
       border: 1px solid var(--slate-200);
-      border-radius: 11px;
+      border-radius: 8px;
       padding: 10px 11px;
       margin-bottom: 8px;
-      transition: border-color 0.2s, background 0.2s;
     }
 
     .layer-item:last-child { margin-bottom: 0; }
-    .layer-item:hover { background: #ffffff; border-color: #93c5fd; }
 
     .layer-head {
       display: flex;
@@ -252,21 +242,19 @@
       gap: 8px;
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--slate-900);
+      color: #111827;
       cursor: pointer;
     }
 
-    .layer-head input[type="checkbox"] {
-      width: 15px;
-      height: 15px;
-      accent-color: var(--blue-600);
+    input[type="checkbox"], input[type="radio"], input[type="range"] {
+      accent-color: var(--toska-600);
       cursor: pointer;
     }
 
     .layer-code {
       font-size: 10.5px;
       font-weight: 500;
-      color: var(--slate-500);
+      color: #4b5563;
     }
 
     .opacity-row {
@@ -275,14 +263,12 @@
       gap: 8px;
       margin-top: 7px;
       font-size: 11px;
-      color: var(--slate-500);
+      color: #4b5563;
     }
 
     .opacity-row input[type="range"] {
       flex: 1;
       height: 4px;
-      accent-color: var(--blue-600);
-      cursor: pointer;
     }
 
     /* Unduh WFS */
@@ -294,59 +280,55 @@
       border-bottom: 1px dashed var(--slate-200);
       font-size: 12.5px;
       font-weight: 600;
+      color: #111827;
     }
 
     .dl-row:last-of-type { border-bottom: none; }
 
-    .dl-btns {
-      display: flex;
-      gap: 6px;
-    }
+    .dl-btns { display: flex; gap: 6px; }
 
     .btn-dl {
       text-decoration: none;
       font-size: 11px;
       font-weight: 700;
       padding: 4px 9px;
-      border-radius: 7px;
+      border-radius: 6px;
       transition: all 0.18s ease;
     }
 
     .btn-json {
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
+      background: var(--toska-50);
+      color: #2f7a75;
+      border: 1px solid #a7d7d3;
     }
     .btn-json:hover {
-      background: #1d4ed8;
+      background: var(--toska-600);
       color: #ffffff;
-      transform: translateY(-1px);
     }
 
     .btn-shp {
-      background: #fefce8;
-      color: #a16207;
-      border: 1px solid #fde047;
+      background: #fef9e7;
+      color: #9a7414;
+      border: 1px solid var(--gold-400);
     }
     .btn-shp:hover {
-      background: var(--gold-500);
-      color: var(--navy-950);
-      transform: translateY(-1px);
+      background: var(--gold-400);
+      color: #1f2937;
     }
 
     /* Metadata Box */
     .meta-box {
       margin-top: 10px;
       padding: 10px 11px;
-      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
-      border: 1px solid #bfdbfe;
-      border-radius: 10px;
+      background: var(--toska-50);
+      border: 1px solid #bce0dd;
+      border-radius: 8px;
       font-size: 11px;
-      color: #1e3a8a;
+      color: #1f2937;
       line-height: 1.55;
     }
 
-    /* ================= MAP & GLASS CONTROLS ================= */
+    /* ================= MAP & CONTROLS ================= */
     #map {
       flex: 1;
       height: 100%;
@@ -356,12 +338,10 @@
     .leaflet-control-layers,
     .leaflet-bar,
     .glass-card {
-      background: var(--glass-bg) !important;
-      backdrop-filter: blur(12px) !important;
-      -webkit-backdrop-filter: blur(12px) !important;
-      border: 1px solid rgba(255, 255, 255, 0.9) !important;
-      border-radius: 14px !important;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14) !important;
+      background: rgba(255, 255, 255, 0.96) !important;
+      border: 1px solid #d1d5db !important;
+      border-radius: 8px !important;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1) !important;
     }
 
     .leaflet-control-layers {
@@ -371,20 +351,11 @@
       color: var(--slate-900) !important;
     }
 
-    .leaflet-control-zoom {
-      overflow: hidden;
-    }
-
     .leaflet-control-zoom a {
       background: transparent !important;
       color: var(--slate-900) !important;
       font-weight: 700 !important;
-      border-bottom: 1px solid rgba(203, 213, 225, 0.6) !important;
-    }
-
-    .leaflet-control-zoom a:hover {
-      background: #eff6ff !important;
-      color: var(--blue-600) !important;
+      border-bottom: 1px solid #e5e7eb !important;
     }
 
     .tool-btn {
@@ -397,11 +368,11 @@
       text-decoration: none !important;
       color: var(--slate-900) !important;
       background: transparent !important;
-      border-bottom: 1px solid rgba(203, 213, 225, 0.6) !important;
+      border-bottom: 1px solid #e5e7eb !important;
       cursor: pointer;
     }
     .tool-btn:last-child { border-bottom: none !important; }
-    .tool-btn:hover { background: #eff6ff !important; }
+    .tool-btn:hover { background: var(--toska-50) !important; }
     .tool-btn.active { background: #fef08a !important; }
 
     .legend-card {
@@ -426,10 +397,24 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       font-weight: 600;
     }
     .legend-row:last-child { margin-bottom: 0; }
+
+    .legend-swatch {
+      display: inline-block;
+      width: 16px;
+      height: 12px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .legend-line {
+      display: inline-block;
+      width: 16px;
+      height: 3px;
+      flex-shrink: 0;
+    }
 
     .coord-pill {
       position: absolute;
@@ -437,35 +422,34 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 800;
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(10px);
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(54, 138, 132, 0.92);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
       padding: 6px 16px;
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 600;
       letter-spacing: 0.3px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
       pointer-events: none;
     }
 
     /* Popup Table */
     .leaflet-popup-content-wrapper {
-      border-radius: 14px !important;
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22) !important;
+      border-radius: 12px !important;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2) !important;
       border: 1px solid var(--slate-200) !important;
     }
 
     .popup-header {
-      background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
+      background: var(--toska-600);
       color: #ffffff;
       padding: 8px 12px;
-      border-radius: 9px;
+      border-radius: 8px;
       font-weight: 700;
       font-size: 12.5px;
       margin-bottom: 8px;
-      border-left: 3.5px solid var(--gold-500);
+      border-left: 3.5px solid var(--gold-400);
     }
 
     .popup-table {
@@ -499,7 +483,7 @@
     </div>
     <div class="status-badge">
       <span class="dot-live"></span>
-      <span id="gs-status">GeoServer 3.0.2 • EPSG:4326</span>
+      <span id="gs-status">GeoServer • EPSG:4326</span>
     </div>
   </header>
 
@@ -528,7 +512,7 @@
 
       <!-- 2. Pencarian Fitur -->
       <div class="card">
-        <div class="card-title">Pencarian Fasilitas Kampus (WFS)</div>
+        <div class="card-title">Pencarian Fasilitas Kampus</div>
         <div class="search-wrap">
           <span class="search-icon">🔍</span>
           <input type="text" id="search-input" class="search-input" placeholder="Ketik nama gedung / jalan / embung..." />
@@ -536,9 +520,9 @@
         <div id="search-results" class="search-results"></div>
       </div>
 
-      <!-- 3. Kontrol Layer WMS -->
+      <!-- 3. Kontrol Layer -->
       <div class="card">
-        <div class="card-title">Lapisan Peta (OGC WMS)</div>
+        <div class="card-title">Lapisan Peta Spasial</div>
 
         <div class="layer-item">
           <label class="layer-head">
@@ -576,13 +560,12 @@
 
       <!-- 4. Unduh Data & Metadata Ringkas -->
       <div class="card">
-        <div class="card-title">Unduh Data Spasial (OGC WFS)</div>
+        <div class="card-title">Unduh Data Spasial (GeoJSON)</div>
 
         <div class="dl-row">
           <span>Bangunan</span>
           <div class="dl-btns">
             <a class="btn-dl btn-json" href="data_bangunan.json" download="Bangunan_ITERA.geojson">GeoJSON</a>
-            <a class="btn-dl btn-shp" href="http://localhost:8081/geoserver/itera/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=itera:Bangunan&outputFormat=SHAPE-ZIP" target="_blank">SHP</a>
           </div>
         </div>
 
@@ -590,7 +573,6 @@
           <span>Jaringan Jalan</span>
           <div class="dl-btns">
             <a class="btn-dl btn-json" href="data_jalan.json" download="Jalan_ITERA.geojson">GeoJSON</a>
-            <a class="btn-dl btn-shp" href="http://localhost:8081/geoserver/itera/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=itera:Jalan_LN&outputFormat=SHAPE-ZIP" target="_blank">SHP</a>
           </div>
         </div>
 
@@ -598,7 +580,6 @@
           <span>Perairan / Embung</span>
           <div class="dl-btns">
             <a class="btn-dl btn-json" href="data_perairan.json" download="Perairan_ITERA.geojson">GeoJSON</a>
-            <a class="btn-dl btn-shp" href="http://localhost:8081/geoserver/itera/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=itera:Perairan&outputFormat=SHAPE-ZIP" target="_blank">SHP</a>
           </div>
         </div>
 
@@ -608,7 +589,7 @@
           • <b>CRS / Datum:</b> EPSG:4326 (WGS 84) | Skala 1:5.000<br/>
           • <b>Sumber & Tahun:</b> Pemetaan Dasar ITERA / BIG (2025–2026)<br/>
           • <b>Lisensi:</b> Terbuka untuk Pendidikan & Riset (CC BY 4.0)<br/>
-          • <b>Tip Inspeksi:</b> Klik langsung objek pada peta untuk membuka kartu atribut spasial.
+          • <b>Tip Inspeksi:</b> Klik objek pada peta untuk membuka metadata.
         </div>
       </div>
     </aside>
@@ -621,7 +602,6 @@
   <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    const GEOSERVER_WMS = 'http://localhost:8081/geoserver/itera/wms';
     const ITERA_CENTER = [-5.3585, 105.3148];
     const ITERA_ZOOM = 15;
 
@@ -642,29 +622,29 @@
       layers: [basemapEsri]
     });
 
-    // Kontrol Basemap Pojok Kanan Atas (Tanpa Checkbox Overlay)
+    // Kontrol Basemap Pojok Kanan Atas
     L.control.layers({
       'Peta Jalan (Esri)': basemapEsri,
       'Google Maps': basemapGoogle,
       'Citra Satelit (Esri)': basemapSatelit
     }, null, { position: 'topright', collapsed: false }).addTo(map);
 
-    // 2. Kartu Legenda OGC WMS Murni di Pojok Kanan Atas
+    // 2. Kartu Legenda Bersih (Tanpa memanggil localhost)
     const legendControl = L.control({ position: 'topright' });
     legendControl.onAdd = function() {
       const div = L.DomUtil.create('div', 'leaflet-control glass-card legend-card');
       div.innerHTML = `
-        <div class="legend-head">Legenda Peta (WMS)</div>
+        <div class="legend-head">Legenda Peta</div>
         <div class="legend-row">
-          <img src="${GEOSERVER_WMS}?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&LAYER=itera:Bangunan" width="16" height="16" />
+          <span class="legend-swatch" style="background: rgba(239, 68, 68, 0.25); border: 2px solid #dc2626;"></span>
           <span>Bangunan Kampus</span>
         </div>
         <div class="legend-row">
-          <img src="${GEOSERVER_WMS}?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&LAYER=itera:Jalan_LN" width="16" height="16" />
+          <span class="legend-line" style="background: #2563eb;"></span>
           <span>Jaringan Jalan</span>
         </div>
         <div class="legend-row">
-          <img src="${GEOSERVER_WMS}?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&LAYER=itera:Perairan" width="16" height="16" />
+          <span class="legend-swatch" style="background: #9ca3af; border: 1.5px solid #4b5563;"></span>
           <span>Perairan / Embung</span>
         </div>
       `;
@@ -672,25 +652,7 @@
     };
     legendControl.addTo(map);
 
-    // 3. Layer OGC WMS dari GeoServer (hanya aktif saat lokal)
-    const isOnline = !location.hostname.includes('localhost') && !location.hostname.includes('127.0.0.1');
-
-    let layerPerairan, layerJalan, layerBangunan;
-    if (!isOnline) {
-      layerPerairan = L.tileLayer.wms(GEOSERVER_WMS, {
-        layers: 'itera:Perairan', format: 'image/png', transparent: true, opacity: 0.95
-      }).addTo(map);
-
-      layerJalan = L.tileLayer.wms(GEOSERVER_WMS, {
-        layers: 'itera:Jalan_LN', format: 'image/png', transparent: true, opacity: 0.95
-      }).addTo(map);
-
-      layerBangunan = L.tileLayer.wms(GEOSERVER_WMS, {
-        layers: 'itera:Bangunan', format: 'image/png', transparent: true, opacity: 0.95
-      }).addTo(map);
-    }
-
-    // 4. Layer Interaktif Vektor Transparan untuk Klik Metadata & Pencarian
+    // 3. Popup & Highlight Interaktif
     const semuaFitur = [];
     const highlightLayer = L.geoJSON(null, {
       style: { color: '#eab308', weight: 4, fillColor: '#facc15', fillOpacity: 0.35 }
@@ -707,15 +669,29 @@
       return `<div class="popup-header">📌 Metadata ${kategori}</div><table class="popup-table">${baris}</table>`;
     }
 
-    function muatDataVektor(url, kategori, statElemId) {
+    // 4. Muat & Gambar Langsung GeoJSON dari GitHub dengan Warna Tajam
+    function ikatKontrolLayer(chkId, opId, layerObj, baseFillOpacity) {
+      document.getElementById(chkId).addEventListener('change', e => {
+        e.target.checked ? layerObj.addTo(map) : map.removeLayer(layerObj);
+      });
+      document.getElementById(opId).addEventListener('input', e => {
+        const val = parseFloat(e.target.value);
+        layerObj.setStyle({
+          opacity: val,
+          fillOpacity: baseFillOpacity > 0 ? val * baseFillOpacity : 0
+        });
+      });
+    }
+
+    function muatDataVektor(url, kategori, statElemId, styleCfg, chkId, opId) {
       return fetch(url)
         .then(res => res.json())
         .then(geojson => {
           const features = geojson.features || [];
           document.getElementById(statElemId).textContent = features.length;
 
-          L.geoJSON(geojson, {
-            style: { color: 'transparent', weight: 8, fillColor: 'transparent', fillOpacity: 0 },
+          const layerObj = L.geoJSON(geojson, {
+            style: () => styleCfg,
             onEachFeature: (feature, layer) => {
               const props = feature.properties || {};
               const namaObjek = props.Nama || props.NAMA || props.nama || props.NAMOBJ || props.Keterangan || `${kategori} #${semuaFitur.length + 1}`;
@@ -732,15 +708,30 @@
               });
             }
           }).addTo(map);
+
+          ikatKontrolLayer(chkId, opId, layerObj, styleCfg.fillOpacity || 0);
         })
-        .catch(() => {
+        .catch(err => {
+          console.error('Gagal memuat ' + url, err);
           document.getElementById(statElemId).textContent = '0';
         });
     }
 
-    muatDataVektor('data_perairan.json', 'Perairan / Embung', 'stat-air');
-    muatDataVektor('data_jalan.json', 'Jaringan Jalan', 'stat-jln');
-    muatDataVektor('data_bangunan.json', 'Bangunan Kampus', 'stat-bgn');
+    // Urutan menggambar: Perairan -> Jalan -> Bangunan (paling atas)
+    muatDataVektor('data_perairan.json', 'Perairan / Embung', 'stat-air',
+      { color: '#4b5563', weight: 1.5, opacity: 0.95, fillColor: '#9ca3af', fillOpacity: 0.7 },
+      'chk-perairan', 'op-perairan'
+    );
+
+    muatDataVektor('data_jalan.json', 'Jaringan Jalan', 'stat-jln',
+      { color: '#2563eb', weight: 2.8, opacity: 0.95 },
+      'chk-jalan', 'op-jalan'
+    );
+
+    muatDataVektor('data_bangunan.json', 'Bangunan Kampus', 'stat-bgn',
+      { color: '#dc2626', weight: 1.5, opacity: 0.95, fillColor: '#ef4444', fillOpacity: 0.25 },
+      'chk-bangunan', 'op-bangunan'
+    );
 
     // 5. Fitur Pencarian Cepat
     const searchInput = document.getElementById('search-input');
@@ -834,470 +825,3 @@
   </script>
 </body>
 </html>
-
-
-<!-- =========================================================
-       TEMA WARNA: TOSKA CERAH & PUTIH BERSIH (ALA WEBGIS PUPR)
-       ========================================================= -->
-  <style>
-    /* 1. Header Toska Cerah (#45a09a) seperti di referensi */
-    header, .navbar, .topbar, body > div:first-of-type {
-      background: #45a09a !important;
-      border-bottom: 2px solid #35847f !important;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12) !important;
-    }
-
-    /* Badge OGC di pojok kiri atas */
-    header span:first-child, .topbar span:first-child, .ogc-pill {
-      background: #f0c44d !important;
-      color: #2d3748 !important;
-      font-weight: 800 !important;
-      border: none !important;
-    }
-
-    /* 2. Sidebar Putih Bersih dengan Garis Pemisah Halus */
-    #sidebar {
-      background: #f8f9fa !important;
-      border-right: 1px solid #dee2e6 !important;
-    }
-
-    /* Kartu Panel di Sidebar Putih Rapi */
-    #sidebar .panel-section, #sidebar .card, #sidebar > div {
-      background: #ffffff !important;
-      border: 1px solid #e5e7eb !important;
-      border-radius: 8px !important;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
-    }
-
-    /* 3. Tombol Cari & Aksi Utama (Toska Cerah #45a09a) */
-    #sidebar button {
-      background: #45a09a !important;
-      color: #ffffff !important;
-      border: none !important;
-      border-radius: 6px !important;
-      font-weight: 600 !important;
-      transition: background 0.2s ease !important;
-    }
-    #sidebar button:hover {
-      background: #368a84 !important;
-    }
-
-    /* Chip Shortcut Lokasi (Asrama, Masjid, dll) */
-    #sidebar span[onclick], #sidebar a[onclick], .chip, .tag {
-      background: #eef7f6 !important;
-      color: #368a84 !important;
-      border: 1px solid #bce0dd !important;
-      font-weight: 600 !important;
-    }
-
-    /* 4. Slider Opasitas & Checkbox Bertema Toska */
-    input[type="checkbox"], input[type="radio"], input[type="range"] {
-      accent-color: #45a09a !important;
-    }
-
-    /* 5. Tombol Unduh GeoJSON (Toska) & SHP (Kuning Emas Lembut) */
-    a.btn-dl:first-of-type, a[download] {
-      background: #eef7f6 !important;
-      color: #2f7a75 !important;
-      border: 1px solid #a7d7d3 !important;
-      font-weight: 700 !important;
-    }
-    a.btn-dl:first-of-type:hover, a[download]:hover {
-      background: #45a09a !important;
-      color: #ffffff !important;
-    }
-
-    a.btn-dl:last-of-type, a[href*="SHAPE-ZIP"] {
-      background: #fef9e7 !important;
-      color: #9a7414 !important;
-      border: 1px solid #f0c44d !important;
-      font-weight: 700 !important;
-    }
-    a.btn-dl:last-of-type:hover, a[href*="SHAPE-ZIP"]:hover {
-      background: #f0c44d !important;
-      color: #1f2937 !important;
-    }
-
-    /* 6. Kontrol Peta & Legenda Kanan Atas Putih Bersih */
-    .leaflet-control-layers,
-    .leaflet-bar,
-    .leaflet-top.leaflet-right .leaflet-control {
-      background: rgba(255, 255, 255, 0.96) !important;
-      border: 1px solid #d1d5db !important;
-      border-radius: 8px !important;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1) !important;
-    }
-
-    /* 7. Kotak Koordinat Bawah */
-    .coord-box, #coords, [id*="coord"], [class*="coord"] {
-      background: rgba(54, 138, 132, 0.92) !important;
-      border: 1px solid rgba(255, 255, 255, 0.35) !important;
-      color: #ffffff !important;
-    }
-  </style>
-
-  <!-- =========================================================
-       TEMA TOSKA BERSIH + FONT NATURAL (NON-AI) + KONTRAS JELAS
-       ========================================================= -->
-  <style>
-    /* 1. Pakai Font Sistem Natural (Segoe UI / Roboto / Arial) seperti aplikasi resmi */
-    * {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
-    }
-
-    /* 2. Header Toska Cerah + Semua Tulisan Putih Jelas Terbaca */
-    header, .navbar, .topbar, body > div:first-of-type {
-      background: #45a09a !important;
-      border-bottom: 2px solid #35847f !important;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12) !important;
-      color: #ffffff !important;
-    }
-
-    .brand-title, header h1, header div, .topbar div {
-      color: #ffffff !important;
-    }
-
-    /* Subjudul ITERA dibuat putih lembut terang agar kontras jelas */
-    .brand-sub, header small, .topbar small {
-      color: #e6fffa !important;
-      opacity: 0.95 !important;
-      font-weight: 500 !important;
-    }
-
-    /* Badge OGC di pojok kiri atas */
-    header span:first-child, .topbar span:first-child, .ogc-pill {
-      background: #f0c44d !important;
-      color: #1f2937 !important;
-      font-weight: 700 !important;
-      border: none !important;
-    }
-
-    /* Status GeoServer di pojok kanan atas */
-    .status-badge, #gs-status {
-      background: rgba(255, 255, 255, 0.16) !important;
-      border-color: rgba(255, 255, 255, 0.35) !important;
-      color: #ffffff !important;
-    }
-
-    /* 3. Sidebar Putih Bersih & Teks Gelap Jelas */
-    #sidebar {
-      background: #f4f6f8 !important;
-      border-right: 1px solid #d9dee4 !important;
-      color: #1f2937 !important;
-    }
-
-    #sidebar .panel-section, #sidebar .card, #sidebar > div {
-      background: #ffffff !important;
-      border: 1px solid #e2e6ec !important;
-      border-radius: 6px !important;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
-    }
-
-    .card-title {
-      color: #374151 !important;
-      font-weight: 700 !important;
-    }
-
-    .layer-head, .dl-row span {
-      color: #111827 !important;
-    }
-
-    .layer-code, .opacity-row {
-      color: #4b5563 !important;
-    }
-
-    /* 4. Tombol & Input */
-    #sidebar button {
-      background: #45a09a !important;
-      color: #ffffff !important;
-      border: none !important;
-      border-radius: 5px !important;
-      font-weight: 600 !important;
-    }
-    #sidebar button:hover {
-      background: #368a84 !important;
-    }
-
-    input[type="checkbox"], input[type="radio"], input[type="range"] {
-      accent-color: #45a09a !important;
-    }
-
-    /* Tombol Unduh GeoJSON & SHP */
-    a.btn-dl:first-of-type, a[download] {
-      background: #eef7f6 !important;
-      color: #256863 !important;
-      border: 1px solid #9cd1cd !important;
-      border-radius: 5px !important;
-      font-weight: 700 !important;
-    }
-    a.btn-dl:first-of-type:hover, a[download]:hover {
-      background: #45a09a !important;
-      color: #ffffff !important;
-    }
-
-    a.btn-dl:last-of-type, a[href*="SHAPE-ZIP"] {
-      background: #fef9e7 !important;
-      color: #85620c !important;
-      border: 1px solid #f0c44d !important;
-      border-radius: 5px !important;
-      font-weight: 700 !important;
-    }
-    a.btn-dl:last-of-type:hover, a[href*="SHAPE-ZIP"]:hover {
-      background: #f0c44d !important;
-      color: #111827 !important;
-    }
-
-    /* Kotak Metadata Ringkas */
-    .meta-box {
-      background: #f4f9f9 !important;
-      border: 1px solid #bce0dd !important;
-      color: #1f2937 !important;
-      border-radius: 6px !important;
-    }
-
-    /* 5. Kontrol Peta & Legenda Kanan Atas */
-    .leaflet-control-layers,
-    .leaflet-bar,
-    .leaflet-top.leaflet-right .leaflet-control {
-      background: #ffffff !important;
-      border: 1px solid #cbd5e1 !important;
-      border-radius: 6px !important;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12) !important;
-      color: #111827 !important;
-    }
-
-    /* 6. Kotak Koordinat Bawah */
-    .coord-box, #coords, [id*="coord"], [class*="coord"] {
-      background: #368a84 !important;
-      border: 1px solid rgba(255, 255, 255, 0.5) !important;
-      color: #ffffff !important;
-      border-radius: 6px !important;
-    }
-  </style>
-
-<script>
-    function buatPopupHTML(kategori, props) {
-      let baris = '';
-      for (const [k, v] of Object.entries(props || {})) {
-        if (v !== null && v !== '' && k.toLowerCase() !== 'geom') {
-          let nilai = v;
-          if (typeof v === 'number' && !Number.isInteger(v)) {
-            nilai = (k.toLowerCase().includes('lat') || k.toLowerCase().includes('lon'))
-              ? v.toFixed(6)
-              : v.toFixed(2);
-          }
-          baris += `<tr>
-            <td style="padding:5px 8px; font-weight:600; color:#4b5563; border-bottom:1px solid #f1f5f9; width:40%;">${k}</td>
-            <td style="padding:5px 8px; color:#111827; border-bottom:1px solid #f1f5f9;">${nilai}</td>
-          </tr>`;
-        }
-      }
-      if (!baris) baris = '<tr><td colspan="2" style="padding:6px 8px; color:#6b7280;">Tidak ada atribut tambahan</td></tr>';
-
-      return `
-        <div style="min-width:240px; font-size:12px; color:#1f2937;">
-          <div style="background:#45a09a; color:#ffffff; padding:8px 11px; border-radius:6px 6px 0 0; font-weight:700; font-size:12.5px; margin:-1px -1px 6px -1px;">
-            Informasi Atribut — ${kategori}
-          </div>
-          <table style="width:100%; border-collapse:collapse; font-size:11.5px;">
-            ${baris}
-          </table>
-          <div style="margin-top:8px; padding:6px 8px; background:#f4f9f9; border:1px solid #bce0dd; border-radius:5px; font-size:10.5px; color:#374151; line-height:1.45;">
-            <b>Metadata Spasial:</b> CRS EPSG:4326 (WGS 84) • Sumber: Peta Dasar ITERA (2025–2026) • Layanan: OGC WMS/WFS
-          </div>
-        </div>
-      `;
-    }
-  </script>
-
-
-
-
-<!-- =========================================================
-       FITUR IKON ORANG (PEGMAN / GOOGLE STREET VIEW)
-       ========================================================= -->
-  <script>
-    (function tambahPegmanStreetView() {
-      let modeStreetView = false;
-
-      // Cari kotak tombol Home & Ukur Jarak di pojok kiri atas, lalu sisipkan ikon Pegman
-      const toolBox = document.querySelector('.leaflet-top.leaflet-left .leaflet-bar:nth-child(2)')
-                   || document.querySelector('.leaflet-top.leaflet-left .leaflet-bar');
-
-      const btnPegman = document.createElement('a');
-      btnPegman.id = 'btn-pegman-sv';
-      btnPegman.className = 'tool-btn';
-      btnPegman.title = 'Mode Street View (Klik titik jalan/gedung di peta)';
-      btnPegman.style.cssText = 'display:flex;align-items:center;justify-content:center;width:32px;height:32px;cursor:pointer;border-top:1px solid #e2e8f0;';
-      // Ikon SVG Orang Kuning (Pegman) ala Google Maps
-      btnPegman.innerHTML = `
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="#f0c44d" stroke="#85620c" stroke-width="1.6">
-          <circle cx="12" cy="5" r="3.2"/>
-          <path d="M7 11.5c0-1.4 2.2-2.5 5-2.5s5 1.1 5 2.5v3.5h-2.5v6h-5v-6H7v-3.5z"/>
-        </svg>
-      `;
-
-      if (toolBox) {
-        toolBox.appendChild(btnPegman);
-      }
-
-      btnPegman.onclick = function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        modeStreetView = !modeStreetView;
-        btnPegman.style.background = modeStreetView ? '#fef08a' : 'transparent';
-        map.getContainer().style.cursor = modeStreetView ? 'pointer' : '';
-      };
-
-      map.on('click', function(e) {
-        if (!modeStreetView) return;
-        const lat = e.latlng.lat.toFixed(6);
-        const lng = e.latlng.lng.toFixed(6);
-        const urlStreetView = `https://www.google.com/maps/@${lat},${lng},19z/data=!3m1!1e3`;
-
-        L.popup({ maxWidth: 260 })
-          .setLatLng(e.latlng)
-          .setContent(`
-            <div style="font-size:12px;color:#1f2937;">
-              <div style="background:#45a09a;color:#fff;padding:7px 10px;border-radius:6px 6px 0 0;font-weight:700;margin:-1px -1px 8px -1px;">
-                Street View Lokasi Kampus
-              </div>
-              <div style="margin-bottom:8px;color:#4b5563;font-size:11.5px;">
-                Koordinat titik:<br>
-                <b style="color:#111827;">${lat}, ${lng}</b>
-              </div>
-              <a href="${urlStreetView}" target="_blank" style="display:block;text-align:center;background:#f0c44d;color:#1f2937;font-weight:700;padding:7px 10px;border-radius:5px;text-decoration:none;border:1px solid #d4a72c;">
-                Buka Panorama 360° (Google Maps)
-              </a>
-            </div>
-          `)
-          .openOn(map);
-
-        // Otomatis matikan mode setelah klik agar klik gedung normal kembali
-        modeStreetView = false;
-        btnPegman.style.background = 'transparent';
-        map.getContainer().style.cursor = '';
-      });
-    })();
-  </script>
-
-  <script>
-    function muatDataVektor(url, kategori, statElemId) {
-      const gayaOnline = {
-        'Bangunan Kampus': { color: '#ef4444', weight: 1.5, fillColor: '#fca5a5', fillOpacity: 0.45 },
-        'Jaringan Jalan': { color: '#2563eb', weight: 2.5, opacity: 0.9 },
-        'Perairan / Embung': { color: '#334155', weight: 1.5, fillColor: '#64748b', fillOpacity: 0.7 }
-      };
-
-      return fetch(url)
-        .then(res => res.json())
-        .then(geojson => {
-          const features = geojson.features || [];
-          document.getElementById(statElemId).textContent = features.length;
-
-          const isOnline = !location.hostname.includes('localhost') && !location.hostname.includes('127.0.0.1');
-          const styleLayer = isOnline
-            ? (gayaOnline[kategori] || { color: '#45a09a', weight: 2 })
-            : { color: 'transparent', weight: 8, fillColor: 'transparent', fillOpacity: 0 };
-
-          const vLayer = L.geoJSON(geojson, {
-            style: styleLayer,
-            onEachFeature: (feature, layer) => {
-              const props = feature.properties || {};
-              const namaObjek = props.Nama || props.NAMA || props.nama || props.NAMOBJ || props.Keterangan || `${kategori} #${semuaFitur.length + 1}`;
-              semuaFitur.push({ nama: String(namaObjek), kategori, feature, layer });
-
-              layer.on('click', (e) => {
-                if (modeUkur) return;
-                highlightLayer.clearLayers();
-                highlightLayer.addData(feature);
-                L.popup({ maxWidth: 290 })
-                  .setLatLng(e.latlng)
-                  .setContent(buatPopupHTML(kategori, props))
-                  .openOn(map);
-              });
-            }
-          }).addTo(map);
-
-          if (isOnline) {
-            const mapId = kategori.includes('Bangunan') ? ['chk-bangunan', 'op-bangunan']
-                        : kategori.includes('Jalan') ? ['chk-jalan', 'op-jalan']
-                        : ['chk-perairan', 'op-perairan'];
-            document.getElementById(mapId[0]).addEventListener('change', e => {
-              e.target.checked ? vLayer.addTo(map) : map.removeLayer(vLayer);
-            });
-            document.getElementById(mapId[1]).addEventListener('input', e => {
-              vLayer.setStyle({ opacity: parseFloat(e.target.value), fillOpacity: parseFloat(e.target.value) * 0.6 });
-            });
-          }
-        })
-        .catch(() => {
-          document.getElementById(statElemId).textContent = '0';
-        });
-    }
-  </script>
-
-  <script>
-    // Pastikan basemap selalu di lapisan paling bawah agar tidak menutupi layer ITERA saat digeser
-    map.on('baselayerchange', function(e) {
-      if (e.layer && e.layer.setZIndex) e.layer.setZIndex(1);
-      map.eachLayer(function(lyr) {
-        if (lyr.wmsParams && lyr.setZIndex) lyr.setZIndex(500);
-      });
-    });
-
-    // Pastikan layer WMS tidak terpotong batas BBOX saat peta digeser/zoom
-    map.eachLayer(function(lyr) {
-      if (lyr.wmsParams) {
-        lyr.options.updateWhenIdle = false;
-        lyr.options.keepBuffer = 4;
-        if (lyr.setZIndex) lyr.setZIndex(500);
-      }
-    });
-  </script>
-
- <script>
-(function paksaTampilOnline() {
-  // 1. Pastikan hanya jalan di GitHub Pages / Online
-  if (location.hostname.includes('localhost') || location.hostname.includes('127.0.0.1')) return;
-
-  // 2. Matikan error WMS lokal dengan mengganti ikon legenda pakai warna kotak/garis tajam
-  setTimeout(() => {
-    const legenda = document.querySelectorAll('.legend img, [class*="legend"] img');
-    const warnaLegenda = [
-      { bg: 'transparent', border: '2px solid #ff0000' }, // Bangunan (Merah)
-      { bg: 'transparent', border: '2px solid #0000ff' }, // Jalan (Biru)
-      { bg: '#9ca3af', border: '2px solid #374151' }      // Perairan (Abu-abu)
-    ];
-    legenda.forEach((img, i) => {
-      const box = document.createElement('span');
-      const w = warnaLegenda[i] || { bg: '#ccc', border: '1px solid #666' };
-      box.style.cssText = `display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:middle;background:${w.bg};border:${w.border};`;
-      img.replaceWith(box);
-    });
-  }, 500);
-
-  // 3. Paksa muat & gambar ulang 3 file JSON langsung ke peta Leaflet
-  const layers = [
-    { file: 'data_perairan.json', style: { color: '#374151', weight: 2, fillColor: '#9ca3af', fillOpacity: 0.7 } },
-    { file: 'data_jalan.json',    style: { color: '#0000ff', weight: 2.5, opacity: 0.9 } },
-    { file: 'data_bangunan.json', style: { color: '#ff0000', weight: 1.5, fillColor: '#ff0000', fillOpacity: 0.15 } }
-  ];
-
-  // Cari objek peta Leaflet secara otomatis
-  const peta = window.map;
-  if (!peta) {
-    console.error('Variabel map tidak ditemukan di window.');
-    return;
-  }
-
-  layers.forEach(item => {
-    fetch(item.file)
-      .then(res => res.json())
-      .then(geojson => {
-        L.geoJSON(geojson, { style: item.style }).addTo(peta);
-      })
-      .catch(err => console.error('Gagal memuat ' + item.file, err));
-  });
-})();
-</script>
