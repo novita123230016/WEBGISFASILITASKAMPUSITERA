@@ -775,12 +775,13 @@
     const garisUkur = L.polyline([], { color: '#eab308', weight: 4, dashArray: '6, 6' }).addTo(map);
     const markerUkur = L.layerGroup().addTo(map);
 
-    const extraTools = L.control({ position: 'topleft' });
+   const extraTools = L.control({ position: 'topleft' });
     extraTools.onAdd = function() {
       const box = L.DomUtil.create('div', 'leaflet-bar leaflet-control');
       box.innerHTML = `
         <a id="btn-home" class="tool-btn" title="Zoom ke Seluruh Kampus ITERA">🏠</a>
         <a id="btn-measure" class="tool-btn" title="Ukur Jarak di Peta (Klik titik-titik)">📏</a>
+        <a id="btn-streetview" class="tool-btn" title="Buka Google Maps Street View di Posisi Peta">🧍</a>
       `;
       L.DomEvent.disableClickPropagation(box);
       return box;
@@ -790,6 +791,11 @@
     document.getElementById('btn-home').onclick = () => {
       highlightLayer.clearLayers();
       map.flyTo(ITERA_CENTER, ITERA_ZOOM, { duration: 1.1 });
+    };
+
+    document.getElementById('btn-streetview').onclick = () => {
+      const c = map.getCenter();
+      window.open(`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${c.lat},${c.lng}`, '_blank');
     };
 
     const btnMeasure = document.getElementById('btn-measure');
@@ -825,3 +831,31 @@
   </script>
 </body>
 </html>
+
+<!-- 4. Unduh Data & Metadata Ringkas -->
+      <div class="card">
+        <div class="card-title">Unduh Data Spasial (OGC WFS)</div>
+
+        <div class="dl-row">
+          <span>Bangunan</span>
+          <div class="dl-btns">
+            <a class="btn-dl btn-json" href="data_bangunan.json" download="Bangunan_ITERA.geojson">GeoJSON</a>
+            <a class="btn-dl btn-shp" href="http://localhost:8081/geoserver/itera/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=itera:Bangunan&outputFormat=SHAPE-ZIP" target="_blank">SHP</a>
+          </div>
+        </div>
+
+        <div class="dl-row">
+          <span>Jaringan Jalan</span>
+          <div class="dl-btns">
+            <a class="btn-dl btn-json" href="data_jalan.json" download="Jalan_ITERA.geojson">GeoJSON</a>
+            <a class="btn-dl btn-shp" href="http://localhost:8081/geoserver/itera/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=itera:Jalan_LN&outputFormat=SHAPE-ZIP" target="_blank">SHP</a>
+          </div>
+        </div>
+
+        <div class="dl-row">
+          <span>Perairan / Embung</span>
+          <div class="dl-btns">
+            <a class="btn-dl btn-json" href="data_perairan.json" download="Perairan_ITERA.geojson">GeoJSON</a>
+            <a class="btn-dl btn-shp" href="http://localhost:8081/geoserver/itera/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=itera:Perairan&outputFormat=SHAPE-ZIP" target="_blank">SHP</a>
+          </div>
+        </div>
