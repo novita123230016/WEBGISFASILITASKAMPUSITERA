@@ -672,31 +672,23 @@
     };
     legendControl.addTo(map);
 
-    // 3. Layer OGC WMS dari GeoServer
-    const layerPerairan = L.tileLayer.wms(GEOSERVER_WMS, {
-      layers: 'itera:Perairan', format: 'image/png', transparent: true, opacity: 0.95
-    }).addTo(map);
+    // 3. Layer OGC WMS dari GeoServer (hanya aktif saat lokal)
+    const isOnline = !location.hostname.includes('localhost') && !location.hostname.includes('127.0.0.1');
 
-    const layerJalan = L.tileLayer.wms(GEOSERVER_WMS, {
-      layers: 'itera:Jalan_LN', format: 'image/png', transparent: true, opacity: 0.95
-    }).addTo(map);
+    let layerPerairan, layerJalan, layerBangunan;
+    if (!isOnline) {
+      layerPerairan = L.tileLayer.wms(GEOSERVER_WMS, {
+        layers: 'itera:Perairan', format: 'image/png', transparent: true, opacity: 0.95
+      }).addTo(map);
 
-    const layerBangunan = L.tileLayer.wms(GEOSERVER_WMS, {
-      layers: 'itera:Bangunan', format: 'image/png', transparent: true, opacity: 0.95
-    }).addTo(map);
+      layerJalan = L.tileLayer.wms(GEOSERVER_WMS, {
+        layers: 'itera:Jalan_LN', format: 'image/png', transparent: true, opacity: 0.95
+      }).addTo(map);
 
-    // Binding Checkbox & Slider Opasitas
-    function ikatKontrolLayer(chkId, opId, layerObj) {
-      document.getElementById(chkId).addEventListener('change', e => {
-        e.target.checked ? layerObj.addTo(map) : map.removeLayer(layerObj);
-      });
-      document.getElementById(opId).addEventListener('input', e => {
-        layerObj.setOpacity(parseFloat(e.target.value));
-      });
+      layerBangunan = L.tileLayer.wms(GEOSERVER_WMS, {
+        layers: 'itera:Bangunan', format: 'image/png', transparent: true, opacity: 0.95
+      }).addTo(map);
     }
-    ikatKontrolLayer('chk-bangunan', 'op-bangunan', layerBangunan);
-    ikatKontrolLayer('chk-jalan', 'op-jalan', layerJalan);
-    ikatKontrolLayer('chk-perairan', 'op-perairan', layerPerairan);
 
     // 4. Layer Interaktif Vektor Transparan untuk Klik Metadata & Pencarian
     const semuaFitur = [];
